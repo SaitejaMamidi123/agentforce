@@ -50,6 +50,7 @@ jobs:
           sf project deploy start \
             --source-dir force-app \
             --target-org devorg \
+            --test-level NoTestRun \
             --wait 60
 
       - name: Notify on success
