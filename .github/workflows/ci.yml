@@ -44,14 +44,14 @@ jobs:
       - name: Install Salesforce CLI
         run: npm install --global @salesforce/cli@latest
 
-      - name: Authenticate to Salesforce Sandbox
+      - name: Authenticate to Salesforce Developer Org
         run: |
-          echo "${{ secrets.SALESFORCE_SANDBOX_SFDX_AUTH_URL }}" | \
-            sf org login sfdx-url --sfdx-url-stdin --alias sandbox --set-default
+          echo "${{ secrets.SFDX_AUTH_URL }}" | \
+            sf org login sfdx-url --sfdx-url-stdin --alias devorg --set-default
 
       - name: Validate deployment (dry-run)
         run: |
           sf project deploy validate \
             --source-dir force-app \
-            --target-org sandbox \
+            --target-org devorg \
             --wait 30
