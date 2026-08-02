@@ -1,0 +1,64 @@
+name: CD - Deploy to Production
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'force-app/**'
+      - 'manifest/**'
+
+jobs:
+  deploy:
+    name: Deploy to Salesforce
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run LWC Unit Tests
+        run: npm run test:unit
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli@latest
+
+      - name: Authenticate to Salesforce Production
+        run: |
+          echo "${{ secrets.SALESFORCE_JWT_SECRET_KEY }}" > server.key
+          sf org login jwt \
+            --username "${{ secrets.SALESFORCE_PROD_USERNAME }}" \
+            --jwt-key-file server.key \
+            --client-id "${{ secrets.SALESFORCE_CONSUMER_KEY }}" \
+            --instance-url "https://login.salesforce.com" \
+            --alias production \
+            --set-default
+          rm -f server.key
+
+      - name: Deploy to Production
+        run: |
+          sf project deploy start \
+            --source-dir force-app \
+            --target-org production \
+            --wait 60
+
+      - name: Notify on success
+        if: success()
+        run: echo "Deployment to production succeeded on $(date)"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "Deployment to production FAILED on $(date)"
