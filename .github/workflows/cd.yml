@@ -41,8 +41,9 @@ jobs:
 
       - name: Authenticate to Salesforce Developer Org
         run: |
-          echo "${{ secrets.SFDX_AUTH_URL }}" | \
-            sf org login sfdx-url --sfdx-url-stdin --alias devorg --set-default
+          echo "${{ secrets.SFDX_AUTH_URL }}" > sfdx_auth_url.txt
+          sf org login sfdx-url --sfdx-url-file sfdx_auth_url.txt --alias devorg --set-default
+          rm -f sfdx_auth_url.txt
 
       - name: Deploy to Developer Org
         run: |
