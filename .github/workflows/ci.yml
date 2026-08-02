@@ -59,5 +59,5 @@ jobs:
           sf project deploy validate \
             --source-dir force-app \
             --target-org devorg \
-            --test-level NoTestRun \
+            --test-level RunLocalTests \
             --wait 30
