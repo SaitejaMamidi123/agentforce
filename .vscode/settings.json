@@ -5,5 +5,16 @@
     "**/.sf": true,
     "**/.sfdx": true
   },
-  "xml.preferences.showSchemaDocumentationType": "none"
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "xml.validation.resolveExternalEntities": false,
+  "xml.validation.disallowDocTypeDecl": false,
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml"
+  },
+  "files.associations": {
+    "**/*-meta.xml": "xml"
+  },
+  "xml.catalogs": [],
+  "xml.validation.enabled": false,
+  "salesforcedx-vscode-apex.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.7.6-hotspot"
 }
